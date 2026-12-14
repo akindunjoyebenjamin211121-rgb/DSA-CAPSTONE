@@ -1,5 +1,4 @@
 # DSA-CAPSTONE
-PROJECT
 Summary of the Project & Results
 1. Objective
 The goal of this project was to identify early warning signs of financial hardship by analyzing 6 months of historical mobile money transaction behaviors and predicting which customers are likely to experience liquidity stress in the next 30 days.
