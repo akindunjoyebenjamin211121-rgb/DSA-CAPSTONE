@@ -1,2 +1,14 @@
 Readme DSA Project 2
 Climate Risk
+Summary of Findings, Conclusions & Recommendations
+Key Findings
+Data Patterns: The training dataset contains 3,146 observations with no missing values or duplicate rows. The target variable (is_climate_sensitive) is moderately imbalanced, with 65.1% climate-sensitive cases (2,047) and 34.9% non-sensitive cases (1,099). Rural zones showed higher climate sensitivity than peri-urban zones. Additionally, the age distribution is heavily skewed toward young children (median age of 3.0 years).
+Model Comparison: We evaluated Logistic Regression (baseline), Random Forest, and Gradient Boosting. The tuned Random Forest achieved an F1 score of 0.81 and ROC-AUC of 0.81, while the Gradient Boosting model achieved the highest baseline F1 score of 0.83 and ROC-AUC of 0.84, outperforming the baseline Logistic Regression model's F1 score of 0.82 and ROC-AUC of 0.82.
+Key Drivers: Permutation importance revealed that age, death_year, and gender were the strongest predictors of climate sensitivity in this model.
+Decisions & Justifications
+Preprocessing: A scikit-learn Pipeline with ColumnTransformer was used to scale numeric features and one-hot encode categoricals (zone, gender, location) after a stratified 80/20 train-validation split to prevent data leakage.
+Metric Selection: F1 Score and ROC-AUC were prioritized alongside Accuracy because of the class imbalance, ensuring both precision and recall were properly evaluated.
+Recommendations
+Targeted Monitoring: Focus climate-health early warning systems on the highest-risk age groups (especially infants and young children under 3 years) and in Rural zones, which represent the majority of climate-sensitive cases.
+Data Collection: Improve data completeness for features and collect finer-grained environmental variables, such as humidity or daily temperature fluctuations, to enhance prediction accuracy.
+Next Steps: Periodically retrain the model as new seasonal and multi-year data arrives to account for shifting long-term climate patterns.
